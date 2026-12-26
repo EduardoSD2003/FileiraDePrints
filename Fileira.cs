@@ -255,14 +255,15 @@ partial class Fileira : Form
     [STAThread]
     static void Main(string[] args)
     {
+        SetProcessDPIAware();
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+        if (args.Length == 0 && !new Instalador(Microsoft.Win32.Registry.CurrentUser).Verificar(Application.ExecutablePath)) return;
         bool primeira;
         using (new Mutex(true, "FileiraDePrints.Unica", out primeira))
         {
             // Já está aberta: só pede para ela aparecer.
             if (!primeira) { PostMessage((IntPtr)0xFFFF, MsgAbrir, IntPtr.Zero, IntPtr.Zero); return; }
-            SetProcessDPIAware();
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
             string pasta = args.Length > 0 ? args[0] : Application.StartupPath; // outra pasta: usado em testes
             Application.Run(new Fileira(new Loja(Path.Combine(pasta, "prints"), 50), new Copias(Path.Combine(pasta, "copiados"), 50)));
         }
