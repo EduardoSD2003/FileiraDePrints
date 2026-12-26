@@ -1,0 +1,8 @@
+# Dados pessoais: nunca enviar
+prints/
+copiados/
+
+# Gerado por compilar.cmd
+*.exe
+*.pdb
+*.tmp
